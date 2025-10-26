@@ -1,23 +1,86 @@
 {
-  "name": "coding-timer",
-  "displayName": "coding timer",
+  "name": "code-time-meter",
+  "displayName": "Code Time Meter",
   "description": "Una extensión que mide cuánto tiempo llevas programando en el día, y muestra un pequeño contador en la barra de estado de VS Code.",
-  "version": "0.0.1",
+  "version": "0.0.2",
+  "publisher": "beneqinformatica",
+  "author": {
+    "name": "Beneq",
+    "email": "benitoquib98@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benitoquib/coding-timer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benitoquib/coding-timer/issues"
+  },
+  "homepage": "https://github.com/benitoquib/coding-timer#readme",
+  "icon": "codingtimer.png",
   "engines": {
     "vscode": "^1.105.0"
   },
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "keywords": [
+    "notification",
+    "messages",
+    "español",
+    "productivity",
+    "timer",
+    "coding",
+    "tracking"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "coding-timer.helloWorld",
-        "title": "Hello World"
+        "command": "code-time-meter.showStats",
+        "title": "Code Time Meter: Ver Estadísticas"
+      },
+      {
+        "command": "code-time-meter.showWeeklyStats",
+        "title": "Code Time Meter: Ver Estadísticas Semanales"
+      },
+      {
+        "command": "code-time-meter.resetToday",
+        "title": "Code Time Meter: Resetear Tiempo de Hoy"
+      },
+      {
+        "command": "code-time-meter.showGitStats",
+        "title": "Code Time Meter: Ver Tiempo por Repositorio"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Code Time Meter",
+      "properties": {
+        "codeTimeMeter.inactivityTimeout": {
+          "type": "number",
+          "default": 5,
+          "description": "Minutos de inactividad antes de pausar el contador"
+        },
+        "codeTimeMeter.breakReminder": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar recordatorios para tomar descansos"
+        },
+        "codeTimeMeter.breakReminderInterval": {
+          "type": "number",
+          "default": 120,
+          "description": "Minutos entre recordatorios de descanso"
+        },
+        "codeTimeMeter.trackGitRepositories": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rastrear tiempo por repositorio Git"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

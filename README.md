@@ -1,71 +1,100 @@
-# coding-timer README
+# ⏱️ Code Time Meter
 
-This is the README for your extension "coding-timer". After writing up a brief description, we recommend including the following sections.
+Una extensión para Visual Studio Code que mide cuánto tiempo llevas programando cada día y te ayuda a mantener un balance saludable entre trabajo y descanso.
 
-## Features
+## ✨ Características
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+### 📊 Contador en la Barra de Estado
+- Muestra en tiempo real cuánto has programado hoy
+- Formato: `⏱️ Xh Xm coding today`
+- Click para ver estadísticas detalladas
 
-For example if there is an image subfolder under your extension project workspace:
+### 🔄 Detección Automática de Actividad
+- Se pausa automáticamente cuando no estás escribiendo código
+- Configurable el tiempo de inactividad (por defecto 5 minutos)
+- Se reactiva cuando vuelves a escribir
 
-\!\[feature X\]\(images/feature-x.png\)
+### 📈 Estadísticas Semanales
+- Gráfico visual de barras con tu actividad de los últimos 7 días
+- Estadísticas de promedio diario, mejor día y días activos
+- Interfaz moderna y fácil de entender
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### 🔧 Seguimiento por Repositorio Git
+- Rastrea cuánto tiempo programas en cada repositorio
+- Ideal para freelancers y desarrolladores que trabajan en múltiples proyectos
 
-## Requirements
+### 🔔 Notificaciones Inteligentes
+- Recordatorios para tomar descansos cada cierto tiempo
+- Mensajes motivacionales en hitos importantes (1h, 2h, 4h, 8h)
+- Totalmente configurable o desactivable
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+### 🌅 Reinicio Automático Diario
+- Se resetea automáticamente cada día a medianoche
+- Mantiene el historial de días anteriores
 
-## Extension Settings
+## 🎮 Comandos
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+Accede a estos comandos desde la Paleta de Comandos (`Ctrl+Shift+P` o `Cmd+Shift+P`):
 
-For example:
+- `Code Time Meter: Ver Estadísticas` - Muestra las estadísticas del día actual
+- `Code Time Meter: Ver Estadísticas Semanales` - Abre un panel con el gráfico semanal
+- `Code Time Meter: Ver Tiempo por Repositorio` - Muestra el tiempo dedicado a cada repo
+- `Code Time Meter: Resetear Tiempo de Hoy` - Reinicia el contador del día actual
 
-This extension contributes the following settings:
+## ⚙️ Configuración
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+Personaliza la extensión en tu `settings.json`:
 
-## Known Issues
+```json
+{
+  // Minutos de inactividad antes de pausar el contador (por defecto: 5)
+  "codeTimeMeter.inactivityTimeout": 5,
+  
+  // Activar/desactivar recordatorios de descanso (por defecto: true)
+  "codeTimeMeter.breakReminder": true,
+  
+  // Intervalo entre recordatorios en minutos (por defecto: 120)
+  "codeTimeMeter.breakReminderInterval": 120,
+  
+  // Rastrear tiempo por repositorio Git (por defecto: true)
+  "codeTimeMeter.trackGitRepositories": true
+}
+```
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## 🚀 Uso
 
-## Release Notes
+1. Instala la extensión
+2. ¡Empieza a programar! La extensión se activa automáticamente
+3. Observa el contador en la barra de estado (esquina inferior derecha)
+4. Click en el contador para ver estadísticas detalladas
+5. Usa los comandos para ver gráficos semanales y stats por repositorio
 
-Users appreciate release notes as you update your extension.
+## 💡 Casos de Uso
 
-### 1.0.0
+### Para Desarrolladores Freelance
+- Rastrea el tiempo dedicado a cada proyecto cliente
+- Genera reportes visuales de tu trabajo semanal
+- Asegura que estás facturando correctamente
 
-Initial release of ...
+### Para Aprendizaje
+- Mide tu dedicación al aprendizaje de programación
+- Establece metas diarias y verifica tu progreso
+- Motívate con las estadísticas visuales
 
-### 1.0.1
+### Para Salud y Bienestar
+- Recibe recordatorios para tomar descansos
+- Evita sesiones de programación excesivamente largas
+- Mantén un balance saludable
 
-Fixed issue #.
+## 📝 Licencia
 
-### 1.1.0
+MIT License - siéntete libre de usar, modificar y distribuir.
 
-Added features X, Y, and Z.
+## 📮 Soporte
+
+Si encuentras algún bug o tienes una sugerencia, por favor abre un issue en GitHub.
+
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+**¡Disfruta programando con Code Time Meter!** ⏱️💻✨
